@@ -41,10 +41,12 @@ def online_episodes(agent, task, steps, seed):
 
 
 @torch.no_grad()
-def evaluate(agent, task, split, n):
+def evaluate(agent, task, split, n, *, levels=None, noise_key="action-noise"):
     """A fixed uniform draw for each (test episode, time) pairs divergent trajectories."""
-    levels = level_panel(task, split, n)
-    rng = np.random.default_rng(seed_for(task, split, "action-noise"))
+    levels = level_panel(task, split, n) if levels is None else list(levels)
+    if len(levels) != n:
+        raise ValueError("Expected one level per episode")
+    rng = np.random.default_rng(seed_for(task, split, noise_key))
     uniforms = rng.random((LIMIT, n))
     envs = [make_env(task) for _ in levels]
     current = [start(env, s) for env, s in zip(envs, levels)]

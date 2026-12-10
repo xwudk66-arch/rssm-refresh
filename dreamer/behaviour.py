@@ -271,7 +271,8 @@ class Behaviour(nn.Module):
             # Rehsape RET to (B*H, 1)
             val_loss = value_dist.loss(ret.detach().flatten().unsqueeze(-1))
 
-            flattened_cont = cum_continue.reshape((B * H, -1))
+            # TwoHotDist.loss returns a vector with one loss per latent state.
+            flattened_cont = cum_continue.reshape(B * H)
             value_loss = flattened_cont * (
                 val_loss
                 + self._training_params.slow_reg
