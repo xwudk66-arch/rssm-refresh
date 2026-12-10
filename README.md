@@ -13,6 +13,15 @@ RSSM_COMMIT="$(git rev-parse HEAD)" bash scripts/run_study.sh runs/study <unix-e
 
 The setup script installs PyTorch 2.5.0+cu124 and the pinned `requirements.txt`. The launcher profiles development-only jobs and chooses the largest predeclared feasible schedule. It reserves 15 minutes for validation and archival.
 
-After the runs, `python -m refresh.baselines --root runs/study` records random and privileged shortest-path controls on the held-out panel. `python -m refresh.analyze --root runs/study` rebuilds CSV tables and report figures from the archived metrics. Model checkpoints and replay files are intentionally excluded from Git; manifests, per-cycle results, controls, analysis outputs, source revision, and the final English report belong in the project record.
+After the runs, execute these commands in order:
+
+```bash
+python -m refresh.baselines --root runs/study
+python -m refresh.validate --root runs/study
+python -m refresh.analyze --root runs/study
+```
+
+The validator checks matrix completeness, provenance, artifact digests, paired evaluation panels, and negative-control invariants. The verified source bibliography is in `paper/references.bib`; the analyzer rebuilds CSV tables and report figures from the archived metrics. Model checkpoints and replay files are intentionally excluded from Git; manifests, per-cycle results, controls, analysis outputs, source revision, and the final English report belong in the project record.
+
 
 No empirical result is claimed until it appears in a completed run record. The detailed protocol and dated research log are maintained in the user's Obsidian vault.
