@@ -101,7 +101,7 @@ def main():
                     for cell in record["cells"].values():
                         require([int(ep["level"]) for ep in cell] == levels,
                                 f"Crossover cells do not share a panel: {metric_path}")
-                    panel_key = (task, seed, cycle)
+                    panel_key = (task, cycle)
                     if panel_key in panel_by_task:
                         require(panel_by_task[panel_key] == levels,
                                 f"Arms use different held-out levels: {panel_key}")
@@ -111,7 +111,7 @@ def main():
                     require(len(targets) == 64 and sum(x <= 0 for x in targets) == 32
                             and sum(x > 0 for x in targets) == 32,
                             f"Probe targets are not 32/32 event-balanced: {metric_path}")
-                    probe_key = (task, seed, cycle)
+                    probe_key = (task, cycle)
                     if probe_key in probe_targets_by_task_cycle:
                         require(probe_targets_by_task_cycle[probe_key] == targets,
                                 f"Arms use different probe targets: {probe_key}")
@@ -121,6 +121,9 @@ def main():
                         require(record["cells"]["old_old"] == record["cells"]["new_old"]
                                 and record["cells"]["old_new"] == record["cells"]["new_new"],
                                 f"Readout-only negative-control invariant failed: {metric_path}")
+                    if arm == "heads":
+                        require(record["policy_js"] == 0,
+                                f"Head-only representation invariance failed: {metric_path}")
                     if arm == "frozen":
                         require(record["probe_before"] == record["probe_after"]
                                 and record["policy_js"] == 0,
@@ -132,7 +135,7 @@ def main():
     for task in TASKS:
         require(controls[task]["split"] == "test",
                 f"Control panel metadata mismatch: {task}")
-        require(controls[task]["levels"] == panel_by_task[(task, 0, 1)],
+        require(controls[task]["levels"] == panel_by_task[(task, 1)],
                 f"Control levels differ from the held-out panel: {task}")
         for name in ("random", "shortest_path"):
             require(controls[task][name]["n"] == 32
