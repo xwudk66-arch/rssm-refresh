@@ -6,4 +6,5 @@ runs/
 *.pt
 *.npz
 *.log
+!artifacts/**/*.log
 .env*

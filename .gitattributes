@@ -1,5 +1,5 @@
-# Exact bytes are part of archived JSON provenance.
-artifacts/**/*.json -text
+# Exact bytes are part of the archived experiment provenance.
+artifacts/** -text
 dreamer/behaviour.py text eol=lf
 refresh/probes.py text eol=lf
 refresh/review_experiment.py text eol=lf
