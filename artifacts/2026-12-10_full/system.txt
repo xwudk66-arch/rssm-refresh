@@ -1,5 +1,5 @@
 Thu Dec 10 05:27:50 UTC 2026
-Linux cpod-1ypurle97p1s 6.12.101-compshare #1compshare SMP PREEMPT_DYNAMIC Mon Aug 17 10:58:35 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+Linux research-runner 6.12.101-compshare #1compshare SMP PREEMPT_DYNAMIC Mon Aug 17 10:58:35 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
 CPU(s):                                  128
 On-line CPU(s) list:                     0-27
 Off-line CPU(s) list:                    28-127

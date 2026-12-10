@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "audit_type": "local provenance cross-anchor; no simulator replay repeated",
+  "historical_source_commit": "1e0b8a6d98e3a7f4591808d82e4c2e1e02014ee9",
+  "historical_cycles_cross_anchored": 18,
+  "job_manifests_checked": 6,
+  "expected_additional_configuration_count": 44,
+  "runtime_device": "2.13.0+cu132",
+  "hardware": "2 x NVIDIA GeForce RTX 4090",
+  "simulator_replay_status": "PASS in archived remote validation.json",
+  "simulator_replayed_episodes": 8496,
+  "code_sha256": {
+    "refresh/review_experiment.py": "c43199226363ae54c2f76e4f9d7837e0609149c2211f515ce578c52c46a29ae8",
+    "refresh/probes.py": "cabce0319caaff69ed81f1b26d8daa6039ff4288ea9fb73d3eed7431d76bf60a",
+    "dreamer/behaviour.py": "37b1f00a43181af221c0fdd8efb4c759316b987a26f090e1351c4e49175ca8e1"
+  }
+}

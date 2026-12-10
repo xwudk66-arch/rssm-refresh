@@ -1,0 +1,7 @@
+torch=2.13.0+cu132
+cuda_runtime=13.2
+cuda_available=True
+gpu_count=2
+gymnasium=1.1.1
+minigrid=3.0.0
+numpy=1.26.4

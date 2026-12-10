@@ -8,6 +8,18 @@
   "level": 226,
   "old_success": false,
   "new_success": true,
+  "old_snapshot_steps": [
+    0,
+    22,
+    43,
+    64
+  ],
+  "new_snapshot_steps": [
+    0,
+    11,
+    22,
+    32
+  ],
   "old_actions": [
     2,
     1,

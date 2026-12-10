@@ -3,6 +3,7 @@ import argparse
 import csv
 from hashlib import sha256
 import json
+import math
 from collections import defaultdict
 from pathlib import Path
 
@@ -180,7 +181,7 @@ def shift_figure(rows, out):
             ax.errorbar(xs, ys, yerr=es, marker="o", capsize=2, label=arm,
                         color=colors[arm])
     ax.set(xlabel="Refresh cycle", ylabel="Actor action shift (JS, nats)",
-           title="Old actor under refreshed observation model")
+           title="Old actor's action shift after full RSSM refresh")
     ax.grid(alpha=.2)
     ax.legend(frameon=False)
     fig.tight_layout()
@@ -236,21 +237,25 @@ def joint_figure(summary, out):
     plt.close(fig)
 
 
-def replay_frames(task, level, actions, count=3):
+def replay_frames(task, level, actions):
     env = make_env(task)
     ep = start(env, level)
     frames = [ep.images[0]]
-    marks = sorted(set(np.linspace(0, max(0, len(actions) - 1), count, dtype=int).tolist()))
-    targets = set(marks)
+    snapshot_steps = sorted(set((0, math.ceil(len(actions) / 3),
+                                 math.ceil(2 * len(actions) / 3), len(actions))))
+    targets = set(snapshot_steps[1:])
+    times = [0]
     for i, action in enumerate(actions):
         done = ep.step(env, action)
-        if i in targets or done:
+        elapsed = i + 1
+        if elapsed in targets or done:
             frames.append(ep.images[-1])
+            times.append(elapsed)
         if done:
             actions = actions[:i + 1]
             break
     env.close()
-    return frames, len(actions), bool(any(r > 0 for r in ep.rewards))
+    return frames, times, len(actions), bool(any(r > 0 for r in ep.rewards))
 
 
 def failure_figure(rows, out):
@@ -276,22 +281,21 @@ def failure_figure(rows, out):
     b = r["record"]["cells"]["new_old"][index]
     items = []
     for label, episode in (("old model", a), ("refreshed model", b)):
-        frames, steps, success = replay_frames("door", episode["level"], episode["actions"])
-        items.append((label, frames, steps, success))
+        frames, times, steps, success = replay_frames("door", episode["level"], episode["actions"])
+        items.append((label, frames, times, steps, success))
     fig, axes = plt.subplots(2, 4, figsize=(9.2, 4.8))
-    for row_index, (label, frames, steps, success) in enumerate(items):
+    for row_index, (label, frames, times, steps, success) in enumerate(items):
         for col, ax in enumerate(axes[row_index]):
             frame = frames[min(col, len(frames) - 1)]
             ax.imshow(frame)
             ax.axis("off")
-            if row_index == 0:
-                ax.set_title(f"snapshot {col + 1}", fontsize=8)
+            ax.set_title(f"t={times[min(col, len(times) - 1)]}", fontsize=8)
     title = ("First success-discordant paired episode" if changed
              else "First paired episode; no success discordance observed")
     fig.suptitle(f"Fixed-actor model swap: {title}\n"
-                 f"seed={r['seed']}, cycle={r['cycle']}, held-out episode={index + 1}/32, level={a['level']}",
+                 f"seed={r['seed']}, cycle={r['cycle']}, test-panel episode={index + 1}/32, level={a['level']}",
                  y=.98, fontsize=11)
-    for y, (label, _, steps, success) in zip((.64, .23), items):
+    for y, (label, _, _, steps, success) in zip((.64, .23), items):
         fig.text(.015, y, f"Old actor +\n{label}\nsuccess={success}\nsteps={steps}",
                  va="center", ha="left", fontsize=8)
     fig.subplots_adjust(left=.14, right=.995, top=.82, bottom=.02, wspace=.02, hspace=.06)
@@ -300,6 +304,7 @@ def failure_figure(rows, out):
     write_json(out / "qualitative_pair.json", {"task": "door", "arm": "full", "seed": r["seed"],
               "cycle": r["cycle"], "panel_index": index, "success_discordance": changed,
               "level": a["level"], "old_success": a["success"], "new_success": b["success"],
+              "old_snapshot_steps": items[0][2], "new_snapshot_steps": items[1][2],
               "old_actions": a["actions"], "new_actions": b["actions"]})
 
 

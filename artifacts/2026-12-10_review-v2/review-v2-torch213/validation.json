@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "runtime_device_pairs": [
+    [
+      "2.13.0+cu132",
+      "NVIDIA GeForce RTX 4090"
+    ]
+  ],
+  "historical_seeds": 3,
+  "historical_cycles_verified": 18,
+  "corrected_seeds": 3,
+  "original_panel": {
+    "slots": 32,
+    "unique_starts": 32
+  },
+  "unused_panel": {
+    "configurations_per_seed": 44,
+    "action_draws_per_configuration": 2,
+    "episodes_per_seed": 88
+  },
+  "checkpoint_root_checked": true,
+  "simulator_replayed_episodes": 8496,
+  "code_sha256": {
+    "refresh/review_experiment.py": "c43199226363ae54c2f76e4f9d7837e0609149c2211f515ce578c52c46a29ae8",
+    "refresh/probes.py": "cabce0319caaff69ed81f1b26d8daa6039ff4288ea9fb73d3eed7431d76bf60a",
+    "dreamer/behaviour.py": "37b1f00a43181af221c0fdd8efb4c759316b987a26f090e1351c4e49175ca8e1"
+  },
+  "verified_output_sha256": {
+    "historical/seed-0/cycle-01.json": "c7840afdd0520cdab1e9c9b4f41f62db5ec569afd25697bf73cc5d6f1311b6a3",
+    "historical/seed-0/cycle-02.json": "d838d9521118e503cf45f3f6d787ae5419b1422362b11c7812c66f3aa80b0048",
+    "historical/seed-0/cycle-03.json": "edc08d22a656d0385b7d9f7025df8441132f6bcd975d06d7b8441447bb104cdd",
+    "historical/seed-0/cycle-04.json": "077e5b412b4ad0aae133662b9cfd8f44a0c253566c95aaacbe3bfd63ca887b8f",
+    "historical/seed-0/cycle-05.json": "8d1ceab6d13cac36b859d3a091d235853af713849da3616ef6c2e510b0e4a5bc",
+    "historical/seed-0/cycle-06.json": "92767eb8f3ca11610e862f6726483e6e513195381afe8fc1f0ce8c5dfeda2d8b",
+    "historical/seed-0/job.json": "bd8f5635977232533329a9274a8aacd5548117afc0e3f620831a5cd2f8f815de",
+    "historical/seed-1/cycle-01.json": "0a66006fda625c1f8ada5b6264854a2529673f1edbf6d24de2cc095476997665",
+    "historical/seed-1/cycle-02.json": "4c4073182e900ccaae85e13e08987f401cacfb910225904e90d398531edb7427",
+    "historical/seed-1/cycle-03.json": "448399f5a251632c574be299d3ffe1082f777dd5f007e71f875081cfadb140e9",
+    "historical/seed-1/cycle-04.json": "99b2a506d1c59f2fb641b313f807c582c069b491eedd0e5299c9d8b3333442df",
+    "historical/seed-1/cycle-05.json": "bc689573f8f40c1086ddeebf30e7076b01d42cd931f1d37e2e7ec7e6c93bcffa",
+    "historical/seed-1/cycle-06.json": "1c396da2eaea26a39b02d0657a2f370c544f864b0ddae652d75665e2448e27a8",
+    "historical/seed-1/job.json": "35af2914ab6913eebcc18a78b402df7d5efa4af043349b6b800cc38bc25fb853",
+    "historical/seed-2/cycle-01.json": "32223e29ecb03e071d452dfa768a8a1b3b01d0fd6ca6d0ce1881df4601498056",
+    "historical/seed-2/cycle-02.json": "a6f069d227b4047bf2af20ea791631df837e261c29bd5e35f2074c71cfdc3653",
+    "historical/seed-2/cycle-03.json": "bfd25b8d898d4c13a7fee4b94c6c5635359092bf8d887571b768f904b8ef922c",
+    "historical/seed-2/cycle-04.json": "b79c04c3ae39dba06f5b8366fb872a9137c91b27cdf6003f3696db4944e09a3c",
+    "historical/seed-2/cycle-05.json": "5604a23269acaabbe9bd6cf6cbaa2ffe594b9d649ef7eb2e700b98ea6cf9f38c",
+    "historical/seed-2/cycle-06.json": "12e4b457752069c9f19253d9b9546bc7dc205bc6f770b13207d66ce0ae7ac595",
+    "historical/seed-2/job.json": "5c2bdaec04aa23037fa8e515ff090ffe333cdaf38b703a7f5e7bfb7c4e4427e3",
+    "corrected/seed-0/record.json": "a8ec67a9492904a175d51620c8da60c7ad260de798b90e3dd89bec05af20034a",
+    "corrected/seed-0/job.json": "ddf21b50b6a9a665c6fb476cd24b05fb5773ce19f6f3754d2058546f4a685d92",
+    "corrected/seed-1/record.json": "f8ffe030608032d470cbb1742242af9cd36207fd57d6afe75c7aed5335bfd315",
+    "corrected/seed-1/job.json": "7f06648bee1379509ef60d726b7d9323c47009750ba31e4f1194496dfb2ae2a2",
+    "corrected/seed-2/record.json": "9dd7cb4db963d3764419096dcb4420a9965e2b50c52f88b681f85d67b29e2ec5",
+    "corrected/seed-2/job.json": "5b02d24c9649ed47e10fa8420309e57a40b973f338198149b542b4259b634ce5",
+    "seed_summary.csv": "d01b30823be1192e7a5b1a3eb70d9383c73336e667a0aa1dd4e5f10d3abe32e6",
+    "group_summary.csv": "b4862f684272914175327bdd77da66be32a3fe4c69f62dab2edda488e9cff852"
+  }
+}

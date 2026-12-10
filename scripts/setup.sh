@@ -1,15 +1,19 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-python3 -m pip install \
-  torch==2.5.0+cu124 \
-  --index-url https://mirrors.aliyun.com/pypi/simple \
-  --extra-index-url https://download.pytorch.org/whl/cu124 \
-  --timeout 120 --retries 3
+PYTHON_BIN="${PYTHON_BIN:-python3}"
+ENV_DIR="${ENV_DIR:-.venv}"
 
-python3 -m pip install \
-  -r requirements.txt \
-  --index-url https://mirrors.aliyun.com/pypi/simple \
-  --timeout 120 --retries 2
+"$PYTHON_BIN" -m venv "$ENV_DIR"
+source "$ENV_DIR/bin/activate"
+python -m pip install --upgrade pip
+python -m pip install torch==2.5.0 --index-url https://download.pytorch.org/whl/cu124
+python -m pip install -r requirements.txt
 
-python3 -c 'import torch; assert torch.cuda.is_available(); assert torch.cuda.device_count() >= 2; print(torch.__version__, torch.version.cuda, [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())])'
+python - <<'PY'
+import torch
+
+assert torch.__version__ == "2.5.0+cu124", torch.__version__
+assert torch.cuda.is_available(), "CUDA is unavailable"
+print(f"PyTorch {torch.__version__}; CUDA {torch.version.cuda}; GPUs {torch.cuda.device_count()}")
+PY

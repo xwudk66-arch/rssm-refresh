@@ -1,0 +1,3 @@
+task,n_slots,unique_resets,min_slots_per_reset,max_slots_per_reset,unique_train,unique_dev,unique_test
+door,32,32,1,1,352,75,76
+empty,32,9,3,4,42,9,9
