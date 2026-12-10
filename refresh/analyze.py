@@ -28,10 +28,16 @@ def load_rows(root):
 
 
 def cell_stats(episodes):
+    milestones = {"key": 0, "door": 0, "goal": 0, "none": 0}
+    for episode in episodes:
+        first_missing = ("none" if episode["success"] else "key" if not episode["key"]
+                        else "door" if not episode["door"] else "goal")
+        milestones[first_missing] += 1
     return {"n": len(episodes), "success_rate": float(np.mean([e["success"] for e in episodes])),
             "return_mean": float(np.mean([e["reward"] for e in episodes])),
             "key_rate": float(np.mean([e["key"] for e in episodes])),
-            "door_rate": float(np.mean([e["door"] for e in episodes]))}
+            "door_rate": float(np.mean([e["door"] for e in episodes])),
+            "first_missing_milestone_counts": milestones}
 
 
 def balanced_mae(probe, depth):
@@ -303,15 +309,20 @@ def main():
     failure_figure(rows, out)
     cycle_table = []
     for r in rows:
-        cycle_table.append({"task": r["task"], "seed": r["seed"], "arm": r["arm"],
-                            "cycle": r["cycle"], "online_steps": r["steps"],
-                            "S00": r["cells"]["old_old"]["success_rate"],
-                            "S10": r["cells"]["new_old"]["success_rate"],
-                            "S01": r["cells"]["old_new"]["success_rate"],
-                            "S11": r["cells"]["new_new"]["success_rate"],
-                            "mae1_before": r["mae_before"][1]["balanced"],
-                            "mae1_after": r["mae_after"][1]["balanced"],
-                            "mae1_delta": r["delta_mae_1"], "policy_js": r["policy_js"]})
+        item = {"task": r["task"], "seed": r["seed"], "arm": r["arm"],
+                "cycle": r["cycle"], "online_steps": r["steps"],
+                "mae1_before": r["mae_before"][1]["balanced"],
+                "mae1_after": r["mae_after"][1]["balanced"],
+                "mae1_delta": r["delta_mae_1"], "policy_js": r["policy_js"]}
+        for key, label in (("old_old", "S00"), ("new_old", "S10"),
+                           ("old_new", "S01"), ("new_new", "S11")):
+            cell = r["cells"][key]
+            item[label] = cell["success_rate"]
+            item[f"return_{label}"] = cell["return_mean"]
+            if r["task"] == "door":
+                for milestone, count in cell["first_missing_milestone_counts"].items():
+                    item[f"first_missing_{milestone}_{label}"] = count
+        cycle_table.append(item)
     save_csv(out / "cycle_metrics.csv", cycle_table, list(cycle_table[0]))
     save_csv(out / "primary_seed_summary.csv", primary, list(primary[0]) if primary else
              ["seed", "cycles", "delta_balanced_mae_1", "delta_model_success_S10_minus_S00"])
