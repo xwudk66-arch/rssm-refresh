@@ -1,6 +1,7 @@
 """Rebuild all reported tables and figures from archived metrics JSON."""
 import argparse
 import csv
+from hashlib import sha256
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -16,14 +17,25 @@ from .settings import ARMS, TASKS, write_json
 
 def load_rows(root):
     rows = []
-    for path in sorted((root / "main").glob("*/seed-*/*/cycle-*/metrics.json")):
-        record = json.loads(path.read_text(encoding="utf8"))
-        task, seed, arm = path.parts[-5], int(path.parts[-4][5:]), path.parts[-3]
+    for branch in sorted((root / "main").glob("*/seed-*/*")):
+        task, seed_name, arm = branch.parts[-3], branch.parts[-2], branch.parts[-1]
         if arm not in ARMS:
             continue
-        cycle = int(path.parent.name.split("-")[-1])
-        rows.append({"task": task, "seed": seed, "arm": arm, "cycle": cycle,
-                     "path": path, "metrics": record})
+        completion = branch / "complete.json"
+        if not completion.exists():
+            continue
+        complete = json.loads(completion.read_text(encoding="utf8"))
+        paths = sorted(branch.glob("cycle-*/metrics.json"))
+        if len(paths) != complete["cycles"] or len(paths) != len(complete["cycle_digests"]):
+            raise ValueError(f"Completed branch has missing cycle records: {branch}")
+        for path in paths:
+            cycle = int(path.parent.name.split("-")[-1])
+            digest = sha256(path.read_bytes()).hexdigest()
+            if digest != complete["cycle_digests"][cycle - 1]:
+                raise ValueError(f"Cycle digest mismatch: {path}")
+            record = json.loads(path.read_text(encoding="utf8"))
+            rows.append({"task": task, "seed": int(seed_name[5:]), "arm": arm, "cycle": cycle,
+                         "path": path, "metrics": record})
     return rows
 
 
@@ -297,7 +309,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     raw_rows = load_rows(args.root)
     if not raw_rows:
-        raise SystemExit("No cycle metrics found; refusing to create empty result figures.")
+        raise SystemExit("No complete, digest-verified branches found; refusing to analyze partial runs.")
     rows = enrich(raw_rows)
     controls_path = args.root / "controls.json"
     controls = json.loads(controls_path.read_text()) if controls_path.exists() else None
