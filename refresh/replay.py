@@ -51,6 +51,6 @@ def train_batch(replays, cfg, rng, device, world):
     action = one_hot(prev.clamp_min(0), N_ACT).float() * (prev >= 0).unsqueeze(-1)
     d, z = world._rssm._get_initial_state(cfg.batch)
     return {"image": merged["image"], "reward": merged["reward"],
-            "continue": merged["cont"].float(), "is_first": merged["first"].float().unsqueeze(-1),
+            "continue": merged["cont"].float() * 0.99, "is_first": merged["first"].float().unsqueeze(-1),
             "prev_action": action, "prev_deter": d[:, None], "prev_stoch": z[:, None],
             "next": merged["next"].long()}
