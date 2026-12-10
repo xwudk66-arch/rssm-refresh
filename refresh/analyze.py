@@ -75,7 +75,7 @@ def enrich(rows):
                        "delta_mae_1": post[1]["balanced"] - pre[1]["balanced"],
                        "policy_js": float(m["policy_js"]),
                        "probe_before": m["probe_before"], "probe_after": m["probe_after"],
-                       "record": m})
+                       "record": m, "path": row["path"]})
     return output
 
 
