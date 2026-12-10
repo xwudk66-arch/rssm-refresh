@@ -218,18 +218,19 @@ def joint_figure(summary, out):
     plt.close(fig)
 
 
-def replay_frames(task, level, actions, count=4):
+def replay_frames(task, level, actions, count=3):
     env = make_env(task)
     ep = start(env, level)
     frames = [ep.images[0]]
     marks = sorted(set(np.linspace(0, max(0, len(actions) - 1), count, dtype=int).tolist()))
     targets = set(marks)
     for i, action in enumerate(actions):
-        if ep.step(env, action):
+        done = ep.step(env, action)
+        if i in targets or done:
+            frames.append(ep.images[-1])
+        if done:
             actions = actions[:i + 1]
             break
-        if i in targets:
-            frames.append(ep.images[-1])
     env.close()
     return frames, len(actions), bool(any(r > 0 for r in ep.rewards))
 

@@ -87,6 +87,7 @@ def warmup(agent, task, seed, split, folder):
     return {"timing": times, "loss": {"world": wm, "bc": bc, "imagination": ac},
             "train_actions": cfg.replay_steps, "source_successes": [int((p.arrays["reward"] > 0).sum())
                                                                     for p in parts],
+            "split_counts": {name: len(levels) for name, levels in split_catalog(task).items()},
             "weight_sha256": digest(folder / "weights.pt"), "replay_sha256": digest(folder / "replay.npz")}
 
 
@@ -193,7 +194,11 @@ def worker(args):
             cycle_digests.append(digest(cdir / "metrics.json"))
         summary = {"cycles": cfg.cycles, "cycle_digests": cycle_digests,
                    "warm_sha256": warm_record["weight_sha256"]}
-    write_json(folder / "complete.json", {**key, **summary, "elapsed_seconds": time.perf_counter() - start_time,
+    parameter_count = {"world": sum(p.numel() for p in agent.world.get_parameters()),
+                       "actor_critic": sum(p.numel() for p in agent.behavior.get_parameters())}
+    parameter_count["optimized_total"] = sum(parameter_count.values())
+    write_json(folder / "complete.json", {**key, **summary, "parameter_count": parameter_count,
+                                          "elapsed_seconds": time.perf_counter() - start_time,
                                           "peak_allocated_bytes": torch.cuda.max_memory_allocated() if args.device == "cuda" else 0,
                                           "peak_reserved_bytes": torch.cuda.max_memory_reserved() if args.device == "cuda" else 0})
 
