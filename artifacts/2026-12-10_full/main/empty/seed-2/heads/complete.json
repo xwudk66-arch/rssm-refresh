@@ -1,0 +1,27 @@
+{
+  "task": "empty",
+  "seed": 2,
+  "arm": "heads",
+  "plan": "full",
+  "signature": "f1aae8c6a4341e55f9b966f608d88232863cc897a941304b72205c84d710edee",
+  "commit": "1e0b8a6d98e3a7f4591808d82e4c2e1e02014ee9",
+  "split": "test",
+  "cycles": 6,
+  "cycle_digests": [
+    "354af9b76c42ec90f5a35318a906f6ab3ad9105380f144b53696f6f76b2995fa",
+    "2f91e53004c500b5e7f532ef37cfd385845ab30f0264ca422ee3dbed9d246ae3",
+    "386ecf225b218d04fdc27d824a5b57c7a4476ccb3b547f5630a58cb40c5e65a7",
+    "ba97bc0d08530cb99ba4ed507054701b5adcd09ede64296e656f781c3cf97010",
+    "c90a5aeff31750e4869ee0650f067a6f60999903751f539e379842856ac15d77",
+    "21e2db7234661fa5655582e3f1d93cbb322e5b9709dcb716d3327d06a5305e67"
+  ],
+  "warm_sha256": "8e25fe415ab7462e3bdeee6b714440bf35198718be54d06ce56da120978c82ab",
+  "parameter_count": {
+    "world": 1023639,
+    "actor_critic": 102842,
+    "optimized_total": 1126481
+  },
+  "elapsed_seconds": 401.76884880289435,
+  "peak_allocated_bytes": 196144128,
+  "peak_reserved_bytes": 295698432
+}

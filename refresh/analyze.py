@@ -278,7 +278,7 @@ def failure_figure(rows, out):
     for label, episode in (("old model", a), ("refreshed model", b)):
         frames, steps, success = replay_frames("door", episode["level"], episode["actions"])
         items.append((label, frames, steps, success))
-    fig, axes = plt.subplots(2, 4, figsize=(8.5, 4.8))
+    fig, axes = plt.subplots(2, 4, figsize=(9.2, 4.8))
     for row_index, (label, frames, steps, success) in enumerate(items):
         for col, ax in enumerate(axes[row_index]):
             frame = frames[min(col, len(frames) - 1)]
@@ -286,11 +286,15 @@ def failure_figure(rows, out):
             ax.axis("off")
             if row_index == 0:
                 ax.set_title(f"snapshot {col + 1}", fontsize=8)
-        axes[row_index, 0].set_ylabel(f"{label}\nsuccess={success}", fontsize=9)
     title = ("First success-discordant paired episode" if changed
              else "First paired episode; no success discordance observed")
-    fig.suptitle(f"{title} · seed={r['seed']}, cycle={r['cycle']}, panel={index}")
-    fig.tight_layout()
+    fig.suptitle(f"Fixed-actor model swap: {title}\n"
+                 f"seed={r['seed']}, cycle={r['cycle']}, held-out episode={index + 1}/32, level={a['level']}",
+                 y=.98, fontsize=11)
+    for y, (label, _, steps, success) in zip((.64, .23), items):
+        fig.text(.015, y, f"Old actor +\n{label}\nsuccess={success}\nsteps={steps}",
+                 va="center", ha="left", fontsize=8)
+    fig.subplots_adjust(left=.14, right=.995, top=.82, bottom=.02, wspace=.02, hspace=.06)
     fig.savefig(out / "fig5_qualitative_pair.png", dpi=220, bbox_inches="tight")
     plt.close(fig)
     write_json(out / "qualitative_pair.json", {"task": "door", "arm": "full", "seed": r["seed"],

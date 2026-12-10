@@ -1,0 +1,22 @@
+{
+  "task": "empty",
+  "seed": 99,
+  "arm": "full",
+  "plan": "profile",
+  "signature": "e38c6a92c0369dab00a79d9049acb2911ee999b04273d3aae95a3d4f292d65b6",
+  "commit": "1e0b8a6d98e3a7f4591808d82e4c2e1e02014ee9",
+  "split": "dev",
+  "cycles": 1,
+  "cycle_digests": [
+    "3abd29c7a4a7ee4742798b924bc81dde78dc72996d349fd6d16fe284c9a00ecd"
+  ],
+  "warm_sha256": "3e3d57d99698531ba83e9775184b6aa34fd97ec01785bd666086ab103a077dd2",
+  "parameter_count": {
+    "world": 1023639,
+    "actor_critic": 102842,
+    "optimized_total": 1126481
+  },
+  "elapsed_seconds": 17.84766583191231,
+  "peak_allocated_bytes": 445034496,
+  "peak_reserved_bytes": 557842432
+}

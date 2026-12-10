@@ -1,0 +1,57 @@
+start profile door 99 warm gpu=0 attempt=1 left=14518s
+start profile empty 99 warm gpu=1 attempt=1 left=14518s
+done profile door 99 warm
+done profile empty 99 warm
+start profile door 99 full gpu=0 attempt=1 left=14501s
+start profile empty 99 full gpu=1 attempt=1 left=14501s
+done profile empty 99 full
+done profile door 99 full
+selected {'tasks': ('door', 'empty'), 'plan': 'full', 'conservative_seconds': 10882.692394766811, 'profile_peak_reserved_bytes': 557842432}
+start full door 1 warm gpu=1 attempt=1 left=14479s
+start full door 0 warm gpu=0 attempt=1 left=14479s
+done full door 0 warm
+start full door 2 warm gpu=0 attempt=1 left=14113s
+done full door 1 warm
+start full empty 0 warm gpu=1 attempt=1 left=14093s
+done full door 2 warm
+start full empty 1 warm gpu=0 attempt=1 left=13747s
+done full empty 0 warm
+start full empty 2 warm gpu=1 attempt=1 left=13726s
+done full empty 1 warm
+done full empty 2 warm
+start full door 0 frozen gpu=0 attempt=1 left=13360s
+start full door 0 heads gpu=1 attempt=1 left=13360s
+done full door 0 frozen
+start full door 0 full gpu=0 attempt=1 left=13022s
+done full door 0 heads
+start full door 1 frozen gpu=1 attempt=1 left=12922s
+done full door 1 frozen
+start full door 1 heads gpu=1 attempt=1 left=12578s
+done full door 0 full
+start full door 1 full gpu=0 attempt=1 left=12464s
+done full door 1 heads
+start full door 2 frozen gpu=1 attempt=1 left=12153s
+done full door 1 full
+start full door 2 heads gpu=0 attempt=1 left=11908s
+done full door 2 frozen
+start full door 2 full gpu=1 attempt=1 left=11808s
+done full door 2 heads
+start full empty 0 frozen gpu=0 attempt=1 left=11478s
+done full door 2 full
+start full empty 0 heads gpu=1 attempt=1 left=11237s
+done full empty 0 frozen
+start full empty 0 full gpu=0 attempt=1 left=11152s
+done full empty 0 heads
+start full empty 1 frozen gpu=1 attempt=1 left=10836s
+done full empty 0 full
+start full empty 1 heads gpu=0 attempt=1 left=10634s
+done full empty 1 frozen
+start full empty 1 full gpu=1 attempt=1 left=10516s
+done full empty 1 heads
+start full empty 2 frozen gpu=0 attempt=1 left=10234s
+done full empty 1 full
+start full empty 2 heads gpu=1 attempt=1 left=9991s
+done full empty 2 frozen
+start full empty 2 full gpu=0 attempt=1 left=9926s
+done full empty 2 heads
+done full empty 2 full

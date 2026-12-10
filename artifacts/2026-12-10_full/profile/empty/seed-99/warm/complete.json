@@ -1,0 +1,44 @@
+{
+  "task": "empty",
+  "seed": 99,
+  "arm": "warm",
+  "plan": "profile",
+  "signature": "e38c6a92c0369dab00a79d9049acb2911ee999b04273d3aae95a3d4f292d65b6",
+  "commit": "1e0b8a6d98e3a7f4591808d82e4c2e1e02014ee9",
+  "split": "dev",
+  "timing": {
+    "expert": 0.7645457121543586,
+    "perturbed": 0.1992105687968433,
+    "random": 0.17906117299571633,
+    "warm_model": 6.7282399530522525,
+    "warm_bc": 1.7488814280368388,
+    "warm_policy": 2.748554902151227,
+    "bank": 0.5112419142387807
+  },
+  "loss": {
+    "world": 47.53669738769531,
+    "bc": 1.8859469890594482,
+    "imagination": 3.7887353897094727
+  },
+  "train_actions": 1024,
+  "source_successes": [
+    120,
+    43,
+    1
+  ],
+  "split_counts": {
+    "train": 42,
+    "dev": 9,
+    "test": 9
+  },
+  "weight_sha256": "3e3d57d99698531ba83e9775184b6aa34fd97ec01785bd666086ab103a077dd2",
+  "replay_sha256": "56e29482595bc3202861dcd95ced396f4c85c320f0a36bd032ed39c4fb3ad0be",
+  "parameter_count": {
+    "world": 1023639,
+    "actor_critic": 102842,
+    "optimized_total": 1126481
+  },
+  "elapsed_seconds": 14.61828565178439,
+  "peak_allocated_bytes": 440053760,
+  "peak_reserved_bytes": 551550976
+}

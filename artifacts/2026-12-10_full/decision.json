@@ -1,0 +1,41 @@
+{
+  "selected": {
+    "tasks": [
+      "door",
+      "empty"
+    ],
+    "plan": "full",
+    "conservative_seconds": 10882.692394766811,
+    "profile_peak_reserved_bytes": 557842432
+  },
+  "forecasts": [
+    {
+      "tasks": [
+        "door",
+        "empty"
+      ],
+      "plan": "full",
+      "conservative_seconds": 10882.692394766811,
+      "profile_peak_reserved_bytes": 557842432
+    },
+    {
+      "tasks": [
+        "door"
+      ],
+      "plan": "full",
+      "conservative_seconds": 6221.587088747183,
+      "profile_peak_reserved_bytes": 557842432
+    },
+    {
+      "tasks": [
+        "door"
+      ],
+      "plan": "compact",
+      "conservative_seconds": 2587.222323668248,
+      "profile_peak_reserved_bytes": 557842432
+    }
+  ],
+  "start_epoch": 1796879581.129393,
+  "deadline_epoch": 1796895000,
+  "commit": "1e0b8a6d98e3a7f4591808d82e4c2e1e02014ee9"
+}

@@ -1,0 +1,10 @@
+{
+  "elapsed_seconds": 5118.1679537296295,
+  "tasks": [
+    "door",
+    "empty"
+  ],
+  "plan": "full",
+  "conservative_seconds": 10882.692394766811,
+  "profile_peak_reserved_bytes": 557842432
+}

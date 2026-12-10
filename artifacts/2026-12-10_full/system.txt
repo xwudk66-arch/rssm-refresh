@@ -1,0 +1,26 @@
+Thu Dec 10 05:27:50 UTC 2026
+Linux cpod-1ypurle97p1s 6.12.101-compshare #1compshare SMP PREEMPT_DYNAMIC Mon Aug 17 10:58:35 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+CPU(s):                                  128
+On-line CPU(s) list:                     0-27
+Off-line CPU(s) list:                    28-127
+Model name:                              AMD EPYC 7542 32-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      32
+Socket(s):                               2
+NUMA node(s):                            8
+NUMA node0 CPU(s):                       0-7,64-71
+NUMA node1 CPU(s):                       8-15,72-79
+NUMA node2 CPU(s):                       16-23,80-87
+NUMA node3 CPU(s):                       24-31,88-95
+NUMA node4 CPU(s):                       32-39,96-103
+NUMA node5 CPU(s):                       40-47,104-111
+NUMA node6 CPU(s):                       48-55,112-119
+NUMA node7 CPU(s):                       56-63,120-127
+               total        used        free      shared  buff/cache   available
+Mem:     137438953472  3460976640 115058716672    37761024 18919260160 133977976832
+Swap:              0           0           0
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          50G  8.5G   42G  17% /
+index, name, memory.total [MiB], driver_version
+0, NVIDIA GeForce RTX 4090, 24564 MiB, 610.57.04
+1, NVIDIA GeForce RTX 4090, 24564 MiB, 610.57.04

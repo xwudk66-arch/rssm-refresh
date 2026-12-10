@@ -1,0 +1,22 @@
+{
+  "task": "door",
+  "seed": 99,
+  "arm": "full",
+  "plan": "profile",
+  "signature": "e38c6a92c0369dab00a79d9049acb2911ee999b04273d3aae95a3d4f292d65b6",
+  "commit": "1e0b8a6d98e3a7f4591808d82e4c2e1e02014ee9",
+  "split": "dev",
+  "cycles": 1,
+  "cycle_digests": [
+    "792d6dbc93bc69e459ebcf0a947a359569d7bc5236015ab3a5fb32df5df6b559"
+  ],
+  "warm_sha256": "b226453685de4aae5a51344662bfb1043b96115dd1581798a0550e61d1e1d09d",
+  "parameter_count": {
+    "world": 1023639,
+    "actor_critic": 102842,
+    "optimized_total": 1126481
+  },
+  "elapsed_seconds": 18.910026027821004,
+  "peak_allocated_bytes": 445034496,
+  "peak_reserved_bytes": 557842432
+}

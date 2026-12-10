@@ -1,0 +1,32 @@
+{
+  "task": "empty",
+  "seed": 2,
+  "arm": "full",
+  "plan": "full",
+  "signature": "f1aae8c6a4341e55f9b966f608d88232863cc897a941304b72205c84d710edee",
+  "commit": "1e0b8a6d98e3a7f4591808d82e4c2e1e02014ee9",
+  "split": "test",
+  "schedule": {
+    "replay_steps": 16000,
+    "warm_model": 800,
+    "warm_bc": 200,
+    "warm_policy": 200,
+    "cycles": 6,
+    "online_steps": 4000,
+    "refresh_steps": 100,
+    "policy_steps": 200,
+    "batch": 8,
+    "length": 32,
+    "starts": 128,
+    "horizon": 15,
+    "episodes": 32,
+    "workers": 16
+  },
+  "python": "3.10.12",
+  "torch": "2.5.0+cu124",
+  "minigrid": "3.0.0",
+  "numpy": "1.26.4",
+  "gymnasium": "1.1.1",
+  "cuda_runtime": "12.4",
+  "device": "NVIDIA GeForce RTX 4090"
+}
