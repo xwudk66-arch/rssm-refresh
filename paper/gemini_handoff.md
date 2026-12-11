@@ -4,7 +4,7 @@ The manuscript and artifact pointers below are English-only. Give Gemini access 
 
 ## Copyable prompt
 
-You are an exacting academic editor for a compact reinforcement-learning paper. Revise the English UROP report in `paper/report.md` for clarity and a concise ICLR/NeurIPS/CoRL technical-report style. Keep it within 12 pages after formatting, including references. Write your proposed revision to `paper/gemini_revised_report.md`; do not edit raw experiment artifacts, summaries, validation output, or citation metadata. Preserve the current draft as the evidence record.
+You are an exacting academic editor for a compact reinforcement-learning paper. Revise the English technical report in `paper/report.md` for clarity and a concise ICLR/NeurIPS/CoRL technical-report style. Keep it within 12 pages after formatting, including references. Write your proposed revision to `paper/gemini_revised_report.md`; do not edit raw experiment artifacts, summaries, validation output, or citation metadata. Preserve the current draft as the evidence record.
 
 Scientific constraints:
 1. Use only numbers and claims supported by the listed raw records, CSVs, code, and validation files. Do not invent or interpolate results, curves, seed counts, confidence intervals, or significance tests. Keep mean ± sample SD across three seed-level effects distinct from variation over episodes, cycles, or action-noise draws.
@@ -14,7 +14,7 @@ Scientific constraints:
 5. Do not claim that reward error mediates success or that replay drift, primacy bias, plasticity loss, or representation drift caused an outcome. They are possible mechanisms not tested here.
 6. Retain the limitations: three seeds, demonstration-assisted initialization, ceiling-limited Empty, shared maps, scripted modal-prior reward probe, changed observation context across probe depth, zero-state replay windows, fixed 50% warm replay, dual unimix in the historical KL calculation, unavailable scale/loss-component traces, and missing binary checkpoints/replay archives in Git.
 7. Use only the real cited sources already in `paper/references.bib` and `paper/review_sources.md`. Do not add a citation unless its bibliographic details and claim are verified. Do not claim novelty or journal readiness beyond the evidence.
-8. Keep the main conclusions proportionate. The study is suitable as a UROP technical report after this pass. `paper/scientific_review.md` explains why it is not ready for direct SCI Q2/Q3 submission; prose polishing alone cannot resolve those evidence gaps.
+8. Keep the main conclusions proportionate. The study is suitable as a technical report after this pass. `paper/scientific_review.md` explains why it is not ready for direct SCI Q2/Q3 submission; prose polishing alone cannot resolve those evidence gaps.
 
 Return the revised Markdown, then a short change log and a claim-to-source map listing the exact artifact path and CSV column/JSON key or source lines for every numerical statement. Flag any sentence you cannot verify instead of silently rewriting it.
 

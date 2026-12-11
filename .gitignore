@@ -8,3 +8,13 @@ runs/
 *.log
 !artifacts/**/*.log
 .env*
+
+# LaTeX build intermediates
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.out
+paper/*.synctex.gz
+paper/*.toc
